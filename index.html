@@ -1870,8 +1870,8 @@ const SITE = 'avctl';
 const SITE_AV = SITE === 'avctl';
 // The scorer's tools (shorthand, voice, imports, the spreadsheet) are a file of their own, named by build.py.
 const TRACKER_JS = 'tracker-01b7210b7b.js';
-const SITE_NAME = SITE_AV ? 'Ark Valley Chisholm Trail League statistics and leaders' : 'Kansas Media Stats';
-const SITE_TITLE = SITE_AV ? 'AVCTL Stats' : 'Kansas Media Stats';   // after the page's own name in a tab's title
+const SITE_NAME = SITE_AV ? 'Ark Valley Chisholm Trail League statistics and leaders' : 'Press Row Live';
+const SITE_TITLE = SITE_AV ? 'AVCTL Stats' : 'Press Row Live';   // after the page's own name in a tab's title
 // Where the nightly files (season.json, stats.json, schedules, logos, game snapshots) live: stats/KMR builds
 // them, so the AVCTL site reads them from there.
 const DATA = SITE_AV ? 'https://football.pressrowlive.com' : '';
@@ -8134,7 +8134,7 @@ async function loadStats(api){
   const col = fsM.collection(fsdb, 'pressbox'), pub = fsM.where('public', '==', true);
   listenStats(fsM, built ? fsM.query(col, pub, fsM.where('updated', '>', built)) : fsM.query(col, pub), () => {
     // Refused (the public + updated index isn't there yet): read every game instead, so nothing is stale.
-    console.warn('Kansas Media Stats: catch-up query refused, reading every game instead.');
+    console.warn('Press Row Live: catch-up query refused, reading every game instead.');
     listenStats(fsM, fsM.query(col, pub), null);
   });
 }
@@ -9032,7 +9032,7 @@ const LOGO_MAP = {
 };
 
 /* ================================================================
-   Home page (?home): what Kansas Media Stats is and how to keep stats
+   Home page (?home): what Press Row Live is and how to keep stats
    on a game, laid out like ESPN's front page: quick links on the left,
    the guide in the middle, what every tracked game gets on the right.
    ================================================================ */
@@ -9164,7 +9164,7 @@ function renderHome(){
   const part = f => { try { return f(); } catch (e) { console.error(e); return ''; } };
   $('#board').innerHTML = `<div class="nh"><div class="nh-top">
     <section class="hcard nh-ql"><h2 class="h-rail">${homeIcon(I.link)}Quick Links</h2><nav class="h-links" aria-label="Quick links">${homeLinks().map(([t, h, d]) => `<a href="${esc(h)}">${homeIcon(d)}${esc(t)}</a>`).join('')}</nav></section>
-    <section class="hcard nh-hero"><div class="nh-art"><img src="img/2a6fc64539e0.png" alt="Kansas Media Stats"></div><div class="nh-bd"><span class="h-eyebrow">Kansas Media Stats</span><h1>Track any high school football game, live</h1>
+    <section class="hcard nh-hero"><div class="nh-art"><img src="img/92be93d7e0a9.png" alt="Press Row Live"></div><div class="nh-bd"><span class="h-eyebrow">Press Row Live</span><h1>Track any high school football game, live</h1>
       <p>Log each play from the press box or the stands. The Gamecast, box score and stats build themselves as you go, and fans follow along with one link.</p>
       <div class="h-btns"><a class="h-btn primary" href="?tracker">Start tracking</a><a class="h-btn" href="#how">How it works</a><a class="h-btn" href="?state">Scoreboard</a></div></div></section>
     <div class="nh-how"><section class="hcard" id="how"><span class="h-eyebrow">How it works</span>
@@ -9380,7 +9380,7 @@ function watchSince(api, built){
     }, e => {
       // The query needs a composite index (public + updated). Until it exists, read every game the way this used
       // to: dearer, but a box score pasted for an old week still shows the moment it's saved.
-      console.warn('Kansas Media Stats: catch-up query refused, reading every game instead.', e && e.code);
+      console.warn('Press Row Live: catch-up query refused, reading every game instead.', e && e.code);
       allGames.since = null; allGames.unsub = null; watchAllGamesLive(api);
     });
   } catch (e) { allGames.unsub = null; watchAllGamesLive(api); }
@@ -11520,7 +11520,7 @@ function embedFoot(){
   const el = document.createElement('div');
   el.className = 'emb-foot';
   el.innerHTML = `<a href="${esc(url.toString())}" target="_blank" rel="noopener">`
-    + `Open this ${what} at Kansas Media Stats &#8599;</a>`;
+    + `Open this ${what} at Press Row Live &#8599;</a>`;
   document.body.appendChild(el);
   // WordPress locks its frames against new tabs; it opens a link on our site in the reader's own tab when asked.
   if (WP_SECRET) el.querySelector('a').addEventListener('click', e => {
